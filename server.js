@@ -7,7 +7,6 @@ const PORT = process.env.PORT || 3000;
 
 const SGP_URL = 'https://orlandosat.sgp.net.br';
 const SGP_APP = 'teste_app';
-//const SGP_TOKEN = 'a65663f9-2e79-4a92-916c-5fe9a2d8dcae';
 const SGP_TOKEN = process.env.ORLANDOSAT_CONSULTA_TOKEN;
 
 app.use(express.json());
