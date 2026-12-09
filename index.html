@@ -1,106 +1,345 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Consulta de Situação - OrlandoSat</title>
+  <meta name="theme-color" content="#0b1120" />
+
+  <title>Consulta de Situação - OS NET</title>
+
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    :root {
+      --bg: #0b1120;
+      --card: #1a2639;
+      --blue: #078fd0;
+      --blue-light: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
     body {
-      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-      background: #0f172a; color: #f8fafc; padding: 16px;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background:
+        radial-gradient(ellipse at 50% 0%, #172b46 0%, transparent 55%),
+        var(--bg);
+      color: var(--text);
     }
+
     .card {
-      width: 100%; max-width: 420px; background: #1e293b; padding: 28px;
-      border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); border: 1px solid #334155;
+      width: 100%;
+      max-width: 430px;
+      padding: 32px;
+      background: linear-gradient(
+        145deg,
+        rgba(30, 45, 65, 0.98),
+        rgba(22, 34, 52, 0.98)
+      );
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      animation: aparecer 0.4s ease;
     }
-    h1 { margin: 0 0 6px; font-size: 1.4rem; color: #38bdf8; }
-    p.sub { margin: 0 0 22px; font-size: 0.9rem; color: #94a3b8; }
-    label { display: block; font-size: 0.85rem; margin-bottom: 6px; color: #cbd5e1; }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .logo-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .logo {
+      display: block;
+      width: 190px;
+      max-width: 100%;
+      height: auto;
+      max-height: 85px;
+      object-fit: contain;
+    }
+
+    p.sub {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 9px;
+      color: #dbe5f1;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
     input {
-      width: 100%; padding: 14px; font-size: 1.1rem; border-radius: 10px;
-      border: 1px solid #475569; background: #0f172a; color: #fff; outline: none;
+      width: 100%;
+      padding: 15px 16px;
+      font-size: 1rem;
+      border-radius: 11px;
+      border: 1px solid #40516a;
+      background: #101a2b;
+      color: white;
+      outline: none;
+      transition: all 0.2s ease;
     }
-    input:focus { border-color: #38bdf8; }
+
+    input::placeholder {
+      color: #64748b;
+    }
+
+    input:focus {
+      border-color: var(--blue-light);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+    }
+
     button {
-      width: 100%; margin-top: 16px; padding: 14px; font-size: 1rem; font-weight: 600;
-      border: none; border-radius: 10px; background: #0284c7; color: #fff; cursor: pointer;
+      width: 100%;
+      margin-top: 18px;
+      padding: 15px;
+      font-size: 0.98rem;
+      font-weight: 650;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #079bdc, #087cba);
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 5px 15px rgba(2, 132, 199, 0.18);
     }
-    button:hover { background: #0369a1; }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-    button.sec { background: #334155; margin-top: 16px; }
+
+    button:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.1);
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    button.sec {
+      background: #334155;
+      box-shadow: none;
+    }
+
     .erro {
-      margin-top: 16px; padding: 12px; border-radius: 8px; background: #450a0a;
-      border: 1px solid #dc2626; color: #fca5a5; font-size: 0.85rem; display: none;
+      margin-top: 18px;
+      padding: 13px;
+      border-radius: 10px;
+      background: rgba(127, 29, 29, 0.35);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      display: none;
     }
+
     .status-box {
-      padding: 16px; border-radius: 12px; margin: 12px 0; font-weight: 600; font-size: 0.95rem;
+      padding: 17px;
+      border-radius: 12px;
+      margin: 12px 0;
+      font-weight: 550;
+      font-size: 0.93rem;
+      line-height: 1.5;
     }
-    .ok { background: #052e16; border: 1px solid #16a34a; color: #86efac; }
-    .alerta { background: #451a03; border: 1px solid #d97706; color: #fcd34d; }
-    .hidden { display: none; }
+
+    .ok {
+      background: rgba(5, 46, 22, 0.55);
+      border: 1px solid #16a34a;
+      color: #86efac;
+    }
+
+    .alerta {
+      background: rgba(69, 26, 3, 0.55);
+      border: 1px solid #d97706;
+      color: #fcd34d;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #resNome {
+      color: white;
+      font-size: 1.25rem;
+      margin-bottom: 20px;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 25px 21px;
+        border-radius: 17px;
+      }
+
+      .logo {
+        width: 170px;
+      }
+
+      p.sub {
+        font-size: 0.86rem;
+      }
+    }
   </style>
 </head>
+
 <body>
 
   <!-- TELA 1: CONSULTA -->
+
   <div class="card" id="telaLogin">
-    <h1>OrlandoSat</h1>
-    <p class="sub">Consulte sua situação cadastral e financeira pelo CPF ou CNPJ.</p>
+
+    <div class="logo-container">
+      <img
+        src="./assets/LOGO_OSNET.png"
+        class="logo"
+        alt="OS NET Telecom"
+      />
+    </div>
+
+    <p class="sub">
+      Consulte sua situação cadastral e financeira pelo CPF ou CNPJ.
+    </p>
 
     <form id="formConsulta">
-      <label for="cpfcnpj">CPF ou CNPJ do Titular</label>
-      <input type="tel" id="cpfcnpj" placeholder="000.000.000-00" maxlength="18" required />
-      <button type="submit" id="btnConsultar">Consultar</button>
+
+      <label for="cpfcnpj">
+        CPF ou CNPJ do Titular
+      </label>
+
+      <input
+        type="tel"
+        id="cpfcnpj"
+        placeholder="000.000.000-00"
+        maxlength="18"
+        required
+      />
+
+      <button type="submit" id="btnConsultar">
+        Consultar
+      </button>
+
     </form>
 
     <div class="erro" id="boxErro"></div>
+
   </div>
+
 
   <!-- TELA 2: RESULTADO -->
+
   <div class="card hidden" id="telaResultado">
-    <p class="sub" style="margin-bottom: 4px;">Titular</p>
-    <h1 id="resNome" style="color: #fff; font-size: 1.25rem; margin-bottom: 18px;">-</h1>
+
+    <p class="sub" style="margin-bottom: 4px;">
+      Titular
+    </p>
+
+    <h1 id="resNome">
+      -
+    </h1>
 
     <div id="resContrato" class="status-box"></div>
+
     <div id="resFinanceiro" class="status-box"></div>
+
     <div id="listaPix"></div>
 
-    <button class="sec" onclick="voltar()">Nova Consulta</button>
+    <button class="sec" onclick="voltar()">
+      Nova Consulta
+    </button>
+
   </div>
+
 
   <script>
     const inputDoc = document.getElementById('cpfcnpj');
     const boxErro = document.getElementById('boxErro');
 
     // Máscara automática CPF / CNPJ
+
     inputDoc.addEventListener('input', (e) => {
+
       let v = e.target.value.replace(/\D/g, '');
+
       if (v.length <= 11) {
+
         v = v.replace(/(\d{3})(\d)/, '$1.$2')
              .replace(/(\d{3})(\d)/, '$1.$2')
              .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+
       } else {
+
         v = v.replace(/^(\d{2})(\d)/, '$1.$2')
              .replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3')
              .replace(/\.(\d{3})(\d)/, '.$1/$2')
              .replace(/(\d{4})(\d)/, '$1-$2');
+
       }
+
       e.target.value = v;
+
     });
 
+
+    // CONSULTA
+
     document.getElementById('formConsulta').addEventListener('submit', async (e) => {
+
       e.preventDefault();
+
       boxErro.style.display = 'none';
+
       const btn = document.getElementById('btnConsultar');
+
       btn.disabled = true;
       btn.textContent = 'Consultando...';
 
       try {
+
         const resp = await fetch('/api/consultar', {
+
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ cpfcnpj: inputDoc.value })
+
+          headers: {
+            'Content-Type': 'application/json'
+          },
+
+          body: JSON.stringify({
+            cpfcnpj: inputDoc.value
+          })
+
         });
 
         const data = await resp.json();
@@ -110,78 +349,203 @@
         }
 
         mostrarResultado(data);
+
       } catch (err) {
+
         boxErro.textContent = err.message;
         boxErro.style.display = 'block';
+
       } finally {
+
         btn.disabled = false;
         btn.textContent = 'Consultar';
+
       }
+
     });
 
+
+    // EXIBIR RESULTADO
+
     function mostrarResultado(data) {
+
       document.getElementById('telaLogin').classList.add('hidden');
+
       document.getElementById('telaResultado').classList.remove('hidden');
+
       document.getElementById('resNome').textContent = data.nome;
 
       // Status Online / Inativo
+
       const contratoEl = document.getElementById('resContrato');
-      contratoEl.className = data.online ? 'status-box ok' : 'status-box alerta';
+
+      contratoEl.className = data.online
+        ? 'status-box ok'
+        : 'status-box alerta';
+
       contratoEl.textContent = data.textoConexao;
 
+
       // Status Financeiro
+
       const finEl = document.getElementById('resFinanceiro');
-      finEl.className = data.emDia ? 'status-box ok' : 'status-box alerta';
+
+      finEl.className = data.emDia
+        ? 'status-box ok'
+        : 'status-box alerta';
+
       finEl.textContent = data.textoFinanceiro;
 
-      // Área da fatura selecionada para pagamento e alerta de meses anteriores
+
+      // Faturas
+
       const listaPix = document.getElementById('listaPix');
+
       listaPix.innerHTML = '';
 
       if (data.possuiAtrasoAnterior) {
+
         const aviso = document.createElement('div');
-        aviso.style.cssText = 'background:#450a0a; border:1px solid #dc2626; color:#fca5a5; padding:12px; border-radius:10px; margin-top:10px; font-size:0.88rem;';
-        aviso.innerHTML = `<strong>Atenção:</strong> Consta(m) ${data.qtdAtrasadosAnteriores} fatura(s) em atraso de meses anteriores.`;
+
+        aviso.style.cssText = `
+          background:#450a0a;
+          border:1px solid #dc2626;
+          color:#fca5a5;
+          padding:12px;
+          border-radius:10px;
+          margin-top:10px;
+          font-size:0.88rem;
+        `;
+
+        aviso.innerHTML = `
+          <strong>Atenção:</strong>
+          Consta(m) ${data.qtdAtrasadosAnteriores}
+          fatura(s) em atraso de meses anteriores.
+        `;
+
         listaPix.appendChild(aviso);
+
       }
 
-      // O backend prioriza a fatura mais antiga em atraso.
-      // Mantém fallback para compatibilidade caso a API antiga ainda esteja em execução.
-      const boletoPagamento = data.boletoParaPagamento || data.boletoMesAtual;
+
+      // Prioriza a fatura mais antiga em atraso
+
+      const boletoPagamento =
+        data.boletoParaPagamento || data.boletoMesAtual;
 
       if (boletoPagamento) {
+
         const b = boletoPagamento;
-        const valorBRL = b.valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+        const valorBRL = b.valor.toLocaleString('pt-BR', {
+          style: 'currency',
+          currency: 'BRL'
+        });
+
         const card = document.createElement('div');
-        card.style.cssText = 'background:#0f172a; padding:14px; border-radius:10px; margin-top:10px; border:1px solid #334155; font-size:0.9rem;';
+
+        card.style.cssText = `
+          background:#101a2b;
+          padding:16px;
+          border-radius:12px;
+          margin-top:12px;
+          border:1px solid #334155;
+          font-size:0.9rem;
+          line-height:1.7;
+        `;
+
         card.innerHTML = `
-          <div style="color:#38bdf8; font-weight:600; margin-bottom:6px;">${b.vencida ? 'Fatura em Atraso' : 'Fatura do Mês Atual'}</div>
-          <div><strong>Vencimento:</strong> ${b.vencimento} ${b.vencida ? '<span style="color:#fca5a5;">(Vencida)</span>' : ''}</div>
-          <div style="margin-top:4px;"><strong>Valor:</strong> ${valorBRL}</div>
-          ${b.codigoPix
-            ? `<button type="button" style="margin-top:10px; padding:10px; font-size:0.85rem; background:#0284c7;" onclick="copiarPix('${b.codigoPix}')">Copiar Código PIX</button>`
-            : '<div style="margin-top:8px; color:#94a3b8; font-size:0.8rem;">Código PIX não disponível.</div>'
+          <div style="
+            color:#38bdf8;
+            font-weight:650;
+            margin-bottom:8px;
+          ">
+            ${b.vencida ? 'Fatura em Atraso' : 'Fatura do Mês Atual'}
+          </div>
+
+          <div>
+            <strong>Vencimento:</strong>
+            ${b.vencimento}
+            ${b.vencida ? '<span style="color:#fca5a5;">(Vencida)</span>' : ''}
+          </div>
+
+          <div style="margin-top:4px;">
+            <strong>Valor:</strong> ${valorBRL}
+          </div>
+
+          ${
+            b.codigoPix
+              ? `
+                <button
+                  type="button"
+                  style="margin-top:12px; padding:12px;"
+                  onclick="copiarPix('${b.codigoPix}')"
+                >
+                  Copiar Código PIX
+                </button>
+              `
+              : `
+                <div style="
+                  margin-top:10px;
+                  color:#94a3b8;
+                  font-size:0.8rem;
+                ">
+                  Código PIX não disponível.
+                </div>
+              `
           }
         `;
+
         listaPix.appendChild(card);
+
       } else {
+
         const semFatura = document.createElement('div');
-        semFatura.style.cssText = 'color:#94a3b8; font-size:0.85rem; margin-top:10px; text-align:center;';
-        semFatura.textContent = 'Nenhuma fatura em aberto para pagamento.';
+
+        semFatura.style.cssText = `
+          color:#94a3b8;
+          font-size:0.85rem;
+          margin-top:15px;
+          text-align:center;
+        `;
+
+        semFatura.textContent =
+          'Nenhuma fatura em aberto para pagamento.';
+
         listaPix.appendChild(semFatura);
+
       }
+
     }
+
+
+    // COPIAR PIX
 
     function copiarPix(codigo) {
+
       navigator.clipboard.writeText(codigo);
+
       alert('Código PIX copiado!');
+
     }
 
+
+    // NOVA CONSULTA
+
     function voltar() {
-      document.getElementById('telaResultado').classList.add('hidden');
-      document.getElementById('telaLogin').classList.remove('hidden');
+
+      document.getElementById('telaResultado')
+        .classList.add('hidden');
+
+      document.getElementById('telaLogin')
+        .classList.remove('hidden');
+
       inputDoc.value = '';
+
     }
+
   </script>
+
 </body>
 </html>
+
